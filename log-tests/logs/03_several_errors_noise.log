@@ -1,0 +1,13 @@
+2025-03-14 11:06:40,000 INFO  [api-gateway] req-900 GET /cart 200 11ms
+2025-03-14 11:06:41,000 INFO  [auth-service] req-901 token validated user=12
+2025-03-14 11:06:42,000 INFO  [payment-service] req-902 charge started amount=1990 RUB
+2025-03-14 11:06:42,300 INFO  [payment-service] req-902 calling bank-gateway https://bank.example/api/charge
+2025-03-14 11:06:52,300 ERROR [payment-service] req-902 bank-gateway read timeout after 10000ms
+2025-03-14 11:06:52,350 ERROR [payment-service] req-902 charge failed: upstream unavailable
+2025-03-14 11:06:52,400 WARN  [order-service] req-902 rolling back order 4412
+2025-03-14 11:06:52,500 ERROR [order-service] req-902 order 4412 creation failed
+2025-03-14 11:06:52,600 ERROR [api-gateway] req-902 POST /checkout 502 Bad Gateway
+2025-03-14 11:06:53,000 INFO  [api-gateway] req-903 GET /products 200 15ms
+2025-03-14 11:06:54,000 ERROR [notification-service] req-904 failed to send email: rate limit, will retry
+2025-03-14 11:06:59,000 INFO  [notification-service] req-904 email sent on retry 1
+2025-03-14 11:07:00,000 INFO  [api-gateway] req-905 GET /cart 200 9ms

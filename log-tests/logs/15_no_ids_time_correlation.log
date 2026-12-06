@@ -1,0 +1,7 @@
+2025-03-14 25:00:00,000 INFO  [api-gateway] GET /feed 200 22ms
+2025-03-14 25:00:10,000 INFO  [config-loader] reloading config from /etc/app/app.yaml
+2025-03-14 25:00:10,030 ERROR [config-loader] invalid YAML at line 14: mapping values are not allowed here
+2025-03-14 25:00:10,060 ERROR [feature-flags] cannot initialise flags: config unavailable
+2025-03-14 25:00:11,000 ERROR [api-gateway] GET /feed 500 flags service not ready
+2025-03-14 25:00:12,000 ERROR [api-gateway] GET /feed 500 flags service not ready
+2025-03-14 25:00:50,000 INFO  [metrics] heartbeat

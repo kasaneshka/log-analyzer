@@ -1,0 +1,13 @@
+2025-03-14 10:00:00,000 INFO  [api-gateway] req-100 GET /products 200 20ms
+2025-03-14 10:00:05,000 INFO  [api-gateway] req-101 GET /products 200 21ms
+2025-03-14 10:00:10,000 INFO  [api-gateway] req-102 GET /products 200 22ms
+2025-03-14 10:00:15,000 INFO  [api-gateway] req-103 GET /products 200 23ms
+2025-03-14 10:00:20,000 INFO  [api-gateway] req-104 GET /products 200 24ms
+2025-03-14 10:00:25,000 INFO  [scheduler] cache refresh finished
+2025-03-14 10:00:25,000 INFO  [api-gateway] req-105 GET /products 200 25ms
+2025-03-14 10:00:30,000 INFO  [api-gateway] req-106 GET /products 200 26ms
+2025-03-14 10:00:35,000 INFO  [api-gateway] req-107 GET /products 200 27ms
+2025-03-14 10:00:40,000 INFO  [api-gateway] req-108 GET /products 200 28ms
+2025-03-14 10:00:45,000 INFO  [api-gateway] req-109 GET /products 200 29ms
+2025-03-14 10:00:50,000 INFO  [api-gateway] req-110 GET /products 200 30ms
+2025-03-14 10:00:55,000 INFO  [api-gateway] req-111 GET /products 200 31ms

@@ -1,0 +1,5 @@
+2025-03-14 14:10:00,000 INFO  [api-gateway] req-31 GET /products 200 20ms
+2025-03-14 14:10:01,000 WARN  [cache] req-31 redis slow response 480ms
+2025-03-14 14:10:02,000 WARN  [db-pool] connection pool 45/50 busy
+2025-03-14 14:10:05,000 INFO  [db-pool] connection pool back to normal 12/50
+2025-03-14 14:10:06,000 INFO  [api-gateway] req-32 GET /products 200 19ms
