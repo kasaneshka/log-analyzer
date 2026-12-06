@@ -1,0 +1,74 @@
+[
+  {
+    "line": 1,
+    "timestamp": 1741946400.0,
+    "component": "api-gateway",
+    "request_id": "req-501",
+    "level": "INFO",
+    "message": "POST /orders received",
+    "text": "2025-03-14 10:00:00,000 INFO  [api-gateway] req-501 POST /orders received"
+  },
+  {
+    "line": 2,
+    "timestamp": 1741946400.12,
+    "component": "order-service",
+    "request_id": "req-501",
+    "level": "INFO",
+    "message": "creating order for user 77",
+    "text": "2025-03-14 10:00:00,120 INFO  [order-service] req-501 creating order for user 77"
+  },
+  {
+    "line": 3,
+    "timestamp": 1741946401.0,
+    "component": "api-gateway",
+    "request_id": "req-502",
+    "level": "INFO",
+    "message": "GET /products 200 18ms",
+    "text": "2025-03-14 10:00:01,000 INFO  [api-gateway] req-502 GET /products 200 18ms"
+  },
+  {
+    "line": 4,
+    "timestamp": 1741946402.0,
+    "component": "db-pool",
+    "request_id": "req-501",
+    "level": "WARN",
+    "message": "connection pool exhausted: 50/50 busy",
+    "text": "2025-03-14 10:00:02,000 WARN  [db-pool] req-501 connection pool exhausted: 50/50 busy"
+  },
+  {
+    "line": 5,
+    "timestamp": 1741946407.0,
+    "component": "db-pool",
+    "request_id": "req-501",
+    "level": "ERROR",
+    "message": "connection timeout after 5000ms to postgres:5432",
+    "text": "2025-03-14 10:00:07,000 ERROR [db-pool] req-501 connection timeout after 5000ms to postgres:5432"
+  },
+  {
+    "line": 6,
+    "timestamp": 1741946407.04,
+    "component": "order-service",
+    "request_id": "req-501",
+    "level": "ERROR",
+    "message": "failed to save order: could not get connection",
+    "text": "2025-03-14 10:00:07,040 ERROR [order-service] req-501 failed to save order: could not get connection"
+  },
+  {
+    "line": 7,
+    "timestamp": 1741946407.09,
+    "component": "api-gateway",
+    "request_id": "req-501",
+    "level": "ERROR",
+    "message": "POST /orders 500 Internal Server Error",
+    "text": "2025-03-14 10:00:07,090 ERROR [api-gateway] req-501 POST /orders 500 Internal Server Error"
+  },
+  {
+    "line": 8,
+    "timestamp": 1741946408.0,
+    "component": "api-gateway",
+    "request_id": "req-503",
+    "level": "INFO",
+    "message": "GET /health 200 2ms",
+    "text": "2025-03-14 10:00:08,000 INFO  [api-gateway] req-503 GET /health 200 2ms"
+  }
+]
