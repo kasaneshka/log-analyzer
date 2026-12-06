@@ -1,4 +1,4 @@
-# Тестирование анализатора логов (участник №6)
+# Тестирование анализатора логов
 
 ## Что здесь
 - `logs/` — 15 тестовых логов (+ `tools/make_logs.py`, который их генерирует)
@@ -13,7 +13,7 @@
 
 Код возврата 0 — критичных провалов нет. Нужен только Python 3.
 
-## Контракт JSON (предлагаю согласить на старте со всеми)
+## Контракт JSON
     {
       "status": "cause_found | no_failure | insufficient_data | invalid_file",
       "root_cause": {"line": 5, "component": "db-pool", "message": "..."},   // null, если не cause_found
