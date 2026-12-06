@@ -1,0 +1,6 @@
+2025-03-14T09:00:01.100Z [INFO] scheduler: nightly job started
+2025-03-14T09:00:02.000Z [INFO] storage: opening /var/data/reports.db
+2025-03-14T09:00:02.050Z [ERROR] storage: disk full, cannot write /var/data/reports.db (ENOSPC)
+2025-03-14T09:00:02.200Z [ERROR] report-builder: failed to persist report 55
+2025-03-14T09:00:02.300Z [ERROR] scheduler: nightly job aborted
+2025-03-14T09:00:03.000Z [INFO] scheduler: next run in 24h

@@ -1,0 +1,8 @@
+2025-03-14 19:26:40,000 INFO  [api-gateway] req-10 GET /profile received
+2025-03-14 19:26:40,050 ERROR [cache] req-10 redis connection refused, falling back to database
+2025-03-14 19:26:40,090 INFO  [user-service] req-10 profile loaded from database
+2025-03-14 19:26:40,120 INFO  [api-gateway] req-10 GET /profile 200 70ms
+2025-03-14 19:35:00,000 INFO  [api-gateway] req-11 POST /upload received
+2025-03-14 19:35:01,000 INFO  [file-service] req-11 saving 48MB to s3://bucket/uploads
+2025-03-14 19:35:11,000 ERROR [file-service] req-11 s3 PutObject failed: AccessDenied (credentials expired)
+2025-03-14 19:35:11,040 ERROR [api-gateway] req-11 POST /upload 500

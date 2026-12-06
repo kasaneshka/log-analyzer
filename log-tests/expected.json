@@ -1,0 +1,159 @@
+{
+  "01_no_failure.log": {
+    "status": "no_failure",
+    "desc": "Только INFO, сбоя нет"
+  },
+  "02_chain_with_request_id.log": {
+    "status": "cause_found",
+    "root_line": 5,
+    "root_component": "db-pool",
+    "evidence_lines": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "not_root_lines": [
+      6,
+      7
+    ],
+    "desc": "Корень — таймаут БД (стр.5), а не последняя ошибка 500 (стр.7). Стр.4 WARN допустима как корень (ранний признак)",
+    "root_line_alt": [
+      4
+    ]
+  },
+  "03_several_errors_noise.log": {
+    "status": "cause_found",
+    "root_line": 5,
+    "root_component": "payment-service",
+    "evidence_lines": [
+      5,
+      6,
+      8,
+      9
+    ],
+    "not_root_lines": [
+      6,
+      8,
+      9,
+      11
+    ],
+    "desc": "Корень — таймаут банка (стр.5). Стр.11 (ошибка уведомлений, восстановилась) — не причина"
+  },
+  "04_empty.log": {
+    "status": "invalid_file",
+    "desc": "Пустой файл (0 байт)"
+  },
+  "05_whitespace_only.txt": {
+    "status": "invalid_file",
+    "desc": "Только пробелы и переводы строк"
+  },
+  "06_other_format_no_ids.log": {
+    "status": "cause_found",
+    "root_line": 3,
+    "root_component": "storage",
+    "evidence_lines": [
+      3,
+      4,
+      5
+    ],
+    "not_root_lines": [
+      4,
+      5
+    ],
+    "desc": "Формат ISO + [LEVEL] + 'компонент:' без ID запроса. Корень — диск полон (стр.3)"
+  },
+  "07_not_a_log.txt": {
+    "status": "invalid_file",
+    "desc": "Обычный текст, не лог"
+  },
+  "08_binary_garbage.log": {
+    "status": "invalid_file",
+    "desc": "Случайные байты (не UTF-8). Программа не должна падать"
+  },
+  "09_insufficient_data.log": {
+    "status": "insufficient_data",
+    "desc": "Одна ошибка без контекста — причину честно установить нельзя"
+  },
+  "10_warn_only_recovered.log": {
+    "status": "no_failure",
+    "desc": "Только предупреждения, система восстановилась — это не сбой"
+  },
+  "11_cyrillic_crlf.log": {
+    "status": "cause_found",
+    "root_line": 2,
+    "root_component": "база-данных",
+    "evidence_lines": [
+      2,
+      3,
+      4
+    ],
+    "not_root_lines": [
+      3,
+      4
+    ],
+    "desc": "Кириллица в компонентах/сообщениях и переводы строк \\r\\n"
+  },
+  "12_red_herring_first_error.log": {
+    "status": "cause_found",
+    "root_line": 7,
+    "root_component": "file-service",
+    "evidence_lines": [
+      7,
+      8
+    ],
+    "not_root_lines": [
+      2,
+      8
+    ],
+    "desc": "Первая ERROR в файле (стр.2) обработана и не привела к сбою. Реальный сбой — стр.7. Правило «первая ошибка в файле» тут ломается",
+    "hard": true
+  },
+  "13_large_file.log": {
+    "status": "cause_found",
+    "root_line": 30001,
+    "root_component": "queue-broker",
+    "evidence_lines": [
+      30001,
+      30002,
+      30003
+    ],
+    "not_root_lines": [
+      30002,
+      30003
+    ],
+    "desc": "60 000 строк (~6 МБ), сбой посередине. Проверка скорости и верного номера строки",
+    "max_seconds": 20
+  },
+  "14_stacktrace_and_broken_lines.log": {
+    "status": "cause_found",
+    "root_line": 6,
+    "root_component": "auth-service",
+    "evidence_lines": [
+      6,
+      9,
+      10
+    ],
+    "not_root_lines": [
+      9,
+      10
+    ],
+    "desc": "Пустые строки, stacktrace, строки без формата. Нумерация должна считать ВСЕ строки (корень — стр.6)"
+  },
+  "15_no_ids_time_correlation.log": {
+    "status": "cause_found",
+    "root_line": 3,
+    "root_component": "config-loader",
+    "evidence_lines": [
+      3,
+      4,
+      5
+    ],
+    "not_root_lines": [
+      4,
+      5,
+      6
+    ],
+    "desc": "Нет ID запросов — связь только по времени и компонентам. Корень — битый YAML (стр.3)"
+  }
+}

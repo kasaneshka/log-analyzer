@@ -1,0 +1,8 @@
+2025-03-14 10:00:00,000 INFO  [api-gateway] req-501 POST /orders received
+2025-03-14 10:00:00,120 INFO  [order-service] req-501 creating order for user 77
+2025-03-14 10:00:01,000 INFO  [api-gateway] req-502 GET /products 200 18ms
+2025-03-14 10:00:02,000 WARN  [db-pool] req-501 connection pool exhausted: 50/50 busy
+2025-03-14 10:00:07,000 ERROR [db-pool] req-501 connection timeout after 5000ms to postgres:5432
+2025-03-14 10:00:07,040 ERROR [order-service] req-501 failed to save order: could not get connection
+2025-03-14 10:00:07,090 ERROR [api-gateway] req-501 POST /orders 500 Internal Server Error
+2025-03-14 10:00:08,000 INFO  [api-gateway] req-503 GET /health 200 2ms

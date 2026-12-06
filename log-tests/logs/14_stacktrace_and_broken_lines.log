@@ -1,0 +1,11 @@
+2025-03-14 22:13:20,000 INFO  [api-gateway] req-5 GET /a 200 10ms
+
+---- restart marker ----
+2025-03-14 22:13:21,000 INFO  [auth-service] req-6 login ok
+java.lang.NullPointerException
+2025-03-14 22:13:22,000 ERROR [auth-service] req-7 ldap bind failed: connection refused ldap:389
+    at com.example.auth.Ldap.bind(Ldap.java:88)
+    at com.example.auth.Login.run(Login.java:41)
+2025-03-14 22:13:22,100 ERROR [auth-service] req-7 login failed for user=ivan
+2025-03-14 22:13:22,200 ERROR [api-gateway] req-7 POST /login 401
+битая строка без времени и уровня

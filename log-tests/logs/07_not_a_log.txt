@@ -1,0 +1,7 @@
+Список покупок:
+- молоко
+- хлеб
+- сыр
+
+Не забыть позвонить маме в пятницу.
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
