@@ -1,0 +1,4 @@
+2026-01-15T10:00:00Z INFO gateway request_id=req-42 Request started
+2026-01-15T10:00:01Z ERROR database request_id=req-42 Connection refused: db:5432
+2026-01-15T10:00:02Z ERROR orders request_id=req-42 Cannot load order: database unavailable
+2026-01-15T10:00:03Z ERROR gateway request_id=req-42 Request failed: HTTP 500

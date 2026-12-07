@@ -1,0 +1,11 @@
+{
+  "status": "probable_cause",
+  "cause": "Не удалось подключиться к базе данных",
+  "component": "database",
+  "explanation": "В строке 2 компонент database сообщает об отказе подключения к db:5432. Затем orders не может загрузить заказ (строка 3), а gateway завершает тот же запрос req-42 с HTTP 500 (строка 4). Вероятный источник цепочки — недоступность подключения к БД. Причину самого отказа подключения эти записи не раскрывают.",
+  "evidence": [
+    { "line": 2, "text": "2026-01-15T10:00:01Z ERROR database request_id=req-42 Connection refused: db:5432" },
+    { "line": 3, "text": "2026-01-15T10:00:02Z ERROR orders request_id=req-42 Cannot load order: database unavailable" },
+    { "line": 4, "text": "2026-01-15T10:00:03Z ERROR gateway request_id=req-42 Request failed: HTTP 500" }
+  ]
+}

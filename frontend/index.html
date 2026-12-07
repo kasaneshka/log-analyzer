@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Загрузка логов и просмотр результатов поиска причины сбоя">
+  <title>LogScope — разбор сбоя</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/">▧ <span>LogScope</span></a><span>Анализ логов приложения</span></header>
+  <main>
+    <div class="intro"><span class="eyebrow">РАЗБОР ИНЦИДЕНТОВ</span><h1>От ошибки — к причине.</h1><p>Загрузите лог и изучите источник сбоя, связь событий и подтверждающие записи.</p></div>
+    <div class="workspace">
+      <section class="panel upload-panel" aria-labelledby="upload-title">
+        <h2 id="upload-title">Файл для анализа</h2><p class="muted">Текстовые логи вашего приложения</p>
+        <form id="upload-form">
+          <label class="dropzone" id="dropzone" for="log-file">
+            <span class="upload-icon" aria-hidden="true">⇧</span>
+            <strong>Выберите файл</strong><span>или перетащите его сюда</span><small>.txt, .log · UTF-8 · до 10 МБ</small>
+            <input id="log-file" type="file" accept=".txt,.log" aria-label="Выбрать файл логов">
+          </label>
+          <div class="file-info" id="file-info">Файл не выбран</div>
+          <button class="primary" id="analyze" type="submit" disabled>Анализировать файл</button>
+        </form>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+        <div class="demo-block"><strong>Посмотрите, как выглядит результат</strong><p>Отдельный демонстрационный пример для проверки интерфейса.</p><button id="demo" class="secondary" type="button">Показать пример</button></div>
+        <p class="privacy">Файл отправляется только локальному серверу. После завершения обработки сервер его не сохраняет.</p>
+      </section>
+      <section class="panel result-panel" aria-labelledby="result-title" aria-busy="false">
+        <div class="section-heading"><h2 id="result-title">Результат анализа</h2><button id="download" class="secondary compact" type="button" disabled>Скачать JSON</button></div>
+        <div id="empty" class="empty"><span aria-hidden="true">⌕</span><h3>Здесь появится разбор</h3><p>Причина, компонент и строки, которые помогают восстановить картину сбоя.</p></div>
+        <div id="result" hidden>
+          <div class="result-meta"><span id="status" class="badge"></span><span id="source" class="muted"></span></div>
+          <div id="demo-notice" class="notice" hidden>Демонстрация интерфейса на приложенном примере. Это не результат анализа вашего файла.</div>
+          <div class="finding"><span class="eyebrow">ВЕРОЯТНАЯ ПРИЧИНА</span><h3 id="cause"></h3><div class="component">Компонент: <strong id="component"></strong></div></div>
+          <h3 class="subheading">Что произошло</h3><p id="explanation" class="explanation"></p>
+          <div class="evidence-heading"><h3 class="subheading">Строки-доказательства</h3><span class="muted" id="evidence-count"></span></div>
+          <ol id="evidence" class="evidence"></ol><p id="no-evidence" class="muted" hidden>Анализатор не предоставил подтверждающих строк.</p>
+        </div>
+      </section>
+    </div>
+    <footer>LogScope</footer>
+  </main>
+</body>
+</html>
